@@ -1,0 +1,10 @@
+{
+  "n_real_patients": 52,
+  "n_virtual_patients": 100,
+  "embedding_dim": 40,
+  "real_response_prior": 0.692,
+  "virtual_response_rate": 0.65,
+  "mahalanobis_threshold_95": 6.89,
+  "virtual_inside_frac": 0.81,
+  "note": "层级高斯(收缩协方差)在 scVI 患者级 40 维嵌入上采样；标签由真实患者训练的逻辑回归预测"
+}

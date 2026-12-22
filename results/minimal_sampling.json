@@ -1,0 +1,22 @@
+{
+  "n_patients": 52,
+  "best_k": 11,
+  "minimal_scheme_features": [
+    "Time_since_last_treatment_minus_apheresis_in_days",
+    "Nr_of_previous_treatmentlines",
+    "celltype_B_lymphocytes",
+    "celltype_Myeloid",
+    "celltype_CD4_Tcells",
+    "celltype_CD8_Tcells",
+    "mean_percent.mt",
+    "mean_nCount_RNA",
+    "mean_percent.ribo",
+    "celltype_Nkcells",
+    "CART_Type_41BB"
+  ],
+  "minimal_scheme_cost": 20.0,
+  "minimal_scheme_AUROC": 0.5548,
+  "full_AUROC": 0.4881,
+  "full_cost": 27.5,
+  "note": "信息量=置换重要性；成本分级：临床记录0/流式1/单细胞测序5（示意）"
+}

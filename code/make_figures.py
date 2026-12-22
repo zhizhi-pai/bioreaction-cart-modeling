@@ -137,9 +137,9 @@ def panel_importance(ax):
 def panel_ode(ax):
     sys.path.insert(0, r"E:/problem/code")
     from mechanistic_ode import simulate
-    sol = simulate([2e5, 5e5, 2e4, 20.0, 0.0, 50.0], days=14)
+    sol = simulate([2e5, 5e5, 2e4, 20.0, 4.0, 0.2, 0.0, 50.0], days=14)
     t = sol.t / 24.0
-    N, E, X, G, L, I = sol.y
+    N, E, X, G, Q, O, L, I = sol.y
     ax.plot(t, N, color=C["steel"], lw=2, label="记忆 T (N)")
     ax.plot(t, E, color=C["sky"], lw=2, label="效应 T (E)")
     ax.plot(t, X, color=C["rose_d"], lw=2, label="耗竭 T (X)")
@@ -152,27 +152,32 @@ def panel_ode(ax):
 def panel_ode_meta(ax):
     sys.path.insert(0, r"E:/problem/code")
     from mechanistic_ode import simulate
-    sol = simulate([2e5, 5e5, 2e4, 20.0, 0.0, 50.0], days=14)
+    sol = simulate([2e5, 5e5, 2e4, 20.0, 4.0, 0.2, 0.0, 50.0], days=14)
     t = sol.t / 24.0
-    N, E, X, G, L, I = sol.y
+    N, E, X, G, Q, O, L, I = sol.y
     ax.plot(t, G, color=C["sage"], lw=2, label="葡萄糖 G")
+    ax.plot(t, Q, color=C["blue"], lw=2, label="谷氨酰胺 Q")
     ax.plot(t, L, color=C["rose_x"], lw=2, label="乳酸 L")
-    ax.plot(t, I, color=C["navy"], lw=2, label="IL-2 I")
-    ax.set_xlabel("培养时间（天）"); ax.set_ylabel("浓度（mM / a.u.）")
+    ax.set_xlabel("培养时间（天）"); ax.set_ylabel("浓度（mM）")
     ax.legend(frameon=False, fontsize=7.5, loc="upper right")
 
 
 def panel_ode_exh(ax):
     sys.path.insert(0, r"E:/problem/code")
-    from mechanistic_ode import simulate
-    sol = simulate([2e5, 5e5, 2e4, 20.0, 0.0, 50.0], days=14)
+    from mechanistic_ode import simulate, PARAMS
+    sol = simulate([2e5, 5e5, 2e4, 20.0, 4.0, 0.2, 0.0, 50.0], days=14)
     t = sol.t / 24.0
-    N, E, X, G, L, I = sol.y
-    frac = X / (N + E + X)
-    ax.fill_between(t, frac * 100, color=C["rose"], alpha=0.45)
-    ax.plot(t, frac * 100, color=C["rose_x"], lw=2)
-    ax.set_xlabel("培养时间（天）"); ax.set_ylabel("耗竭比例（%）")
-    ax.set_ylim(0, 5)
+    N, E, X, G, Q, O, L, I = sol.y
+    pH = PARAMS["pH0"][0] - L / PARAMS["kappa"][0]
+    ax.plot(t, O * 1000, color=C["steel"], lw=2, label="溶解氧 DO (μM)")
+    ax.set_xlabel("培养时间（天）"); ax.set_ylabel("溶解氧（μM）", color=C["steel"])
+    ax.tick_params(axis="y", labelcolor=C["steel"])
+    ax2 = ax.twinx()
+    ax2.plot(t, pH, color=C["rose_x"], lw=2, label="pH")
+    ax2.set_ylabel("pH", color=C["rose_x"])
+    ax2.tick_params(axis="y", labelcolor=C["rose_x"])
+    ax2.spines["right"].set_visible(True)
+    ax2.set_ylim(5.5, 7.5)
 
 
 def panel_pareto(ax):
@@ -265,7 +270,7 @@ _panel_title(ax, "早期可测特征重要性（红=正相关，蓝=负相关）
 
 fig, axes = plt.subplots(1, 3, figsize=(13.5, 4.3))
 panel_ode(axes[0]); panel_ode_meta(axes[1]); panel_ode_exh(axes[2])
-for a, t, ltr in zip(axes, ["T 细胞亚群动力学", "代谢物与细胞因子动态", "耗竭比例演化"], "abc"):
+for a, t, ltr in zip(axes, ["T 细胞亚群动力学", "营养物质与代谢物", "溶解氧与 pH"], "abc"):
     _panel_title(a, t, ltr)
 fig.subplots_adjust(wspace=0.32)
 save(fig, "fig3_机理ODE动力学")
