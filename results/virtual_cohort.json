@@ -1,0 +1,32 @@
+{
+  "n_real_cells": 82651,
+  "n_virtual_cells": 10000,
+  "marker_gene_mean": {
+    "CD8A": {
+      "real": 0.54,
+      "synth": 0.2
+    },
+    "CD4": {
+      "real": 0.64,
+      "synth": 0.42
+    },
+    "NKG7": {
+      "real": 6.35,
+      "synth": 2.37
+    },
+    "MS4A1": {
+      "real": 0.37,
+      "synth": 0.18
+    },
+    "FCGR3A": {
+      "real": 1.83,
+      "synth": 0.66
+    },
+    "GZMB": {
+      "real": 1.13,
+      "synth": 0.32
+    }
+  },
+  "gene_mean_corr": 0.989,
+  "note": "scVI(VAE)完整走 编码→先验采样z→解码→合成表达；合成数据仅作增强，不冒充真实"
+}

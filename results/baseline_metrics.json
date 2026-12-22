@@ -1,0 +1,101 @@
+{
+  "n_patients": 52,
+  "n_pos": 36,
+  "n_neg": 16,
+  "features": [
+    "celltype_B_lymphocytes",
+    "celltype_CD4_Tcells",
+    "celltype_CD8_Tcells",
+    "celltype_MAIT",
+    "celltype_Myeloid",
+    "celltype_Nkcells",
+    "mean_nCount_RNA",
+    "mean_nFeature_RNA",
+    "mean_percent.mt",
+    "mean_percent.ribo",
+    "Nr_of_previous_treatmentlines",
+    "Time_since_last_treatment_minus_apheresis_in_days",
+    "Product_GIL",
+    "Product_NOV",
+    "Product_POC",
+    "CART_Type_41BB",
+    "CART_Type_CD28",
+    "B_presence_B_cell_negative",
+    "B_presence_B_cell_positive",
+    "B_presence_nan"
+  ],
+  "models": {
+    "Dummy(majority)": {
+      "accuracy": {
+        "mean": 0.6927272727272729,
+        "std": 0.03009626428590336
+      },
+      "f1": {
+        "mean": 0.8180942552459578,
+        "std": 0.021403596125601092
+      },
+      "roc_auc": {
+        "mean": 0.5,
+        "std": 0.0
+      },
+      "avg_precision": {
+        "mean": 0.6927272727272729,
+        "std": 0.03009626428590336
+      }
+    },
+    "LogisticRegression": {
+      "accuracy": {
+        "mean": 0.564,
+        "std": 0.1397631999709355
+      },
+      "f1": {
+        "mean": 0.6453424451365628,
+        "std": 0.14887907350527635
+      },
+      "roc_auc": {
+        "mean": 0.5339285714285714,
+        "std": 0.19117153585837246
+      },
+      "avg_precision": {
+        "mean": 0.7784769506287365,
+        "std": 0.1104246182033625
+      }
+    },
+    "RandomForest": {
+      "accuracy": {
+        "mean": 0.6585454545454545,
+        "std": 0.10741377476033727
+      },
+      "f1": {
+        "mean": 0.7673127395480337,
+        "std": 0.08718225574436154
+      },
+      "roc_auc": {
+        "mean": 0.6813095238095238,
+        "std": 0.12890422097798446
+      },
+      "avg_precision": {
+        "mean": 0.8651960291692434,
+        "std": 0.06942074648224124
+      }
+    },
+    "XGBoost": {
+      "accuracy": {
+        "mean": 0.6567272727272727,
+        "std": 0.12317507529347697
+      },
+      "f1": {
+        "mean": 0.7424730302377361,
+        "std": 0.10769807350332634
+      },
+      "roc_auc": {
+        "mean": 0.6989285714285713,
+        "std": 0.1374579403823208
+      },
+      "avg_precision": {
+        "mean": 0.871267032570604,
+        "std": 0.07254482275630647
+      }
+    }
+  }
+}

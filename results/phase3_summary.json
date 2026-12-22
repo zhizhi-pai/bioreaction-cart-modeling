@@ -1,0 +1,72 @@
+{
+  "conformal_coverage_alpha0.1": 1.0,
+  "conformal_mean_set_size": 1.8461538461538463,
+  "optimal_thresholds": [
+    {
+      "cost_ratio": 1,
+      "best_threshold": 0.05,
+      "FN": 0,
+      "FP": 16
+    },
+    {
+      "cost_ratio": 2,
+      "best_threshold": 0.05,
+      "FN": 0,
+      "FP": 16
+    },
+    {
+      "cost_ratio": 5,
+      "best_threshold": 0.05,
+      "FN": 0,
+      "FP": 16
+    },
+    {
+      "cost_ratio": 10,
+      "best_threshold": 0.05,
+      "FN": 0,
+      "FP": 16
+    }
+  ],
+  "top_features": [
+    {
+      "feature": "Time_since_last_treatment_minus_apheresis_in_days",
+      "permutation_auc_imp": 0.06834490740740745,
+      "logit_coef": 1.2241470258066454
+    },
+    {
+      "feature": "celltype_B_lymphocytes",
+      "permutation_auc_imp": 0.05173611111111114,
+      "logit_coef": 0.9406803533647199
+    },
+    {
+      "feature": "mean_percent.mt",
+      "permutation_auc_imp": 0.050810185185185236,
+      "logit_coef": -0.412321088136694
+    },
+    {
+      "feature": "celltype_Myeloid",
+      "permutation_auc_imp": 0.04780092592592597,
+      "logit_coef": -0.4412674767953246
+    },
+    {
+      "feature": "celltype_CD4_Tcells",
+      "permutation_auc_imp": 0.04548611111111115,
+      "logit_coef": -0.5088182372292184
+    },
+    {
+      "feature": "celltype_CD8_Tcells",
+      "permutation_auc_imp": 0.02858796296296301,
+      "logit_coef": -0.4533019956196169
+    },
+    {
+      "feature": "mean_nCount_RNA",
+      "permutation_auc_imp": 0.021875000000000044,
+      "logit_coef": -0.3181948571080039
+    },
+    {
+      "feature": "mean_percent.ribo",
+      "permutation_auc_imp": 0.003182870370370435,
+      "logit_coef": 0.14694184932497273
+    }
+  ]
+}

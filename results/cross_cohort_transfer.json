@@ -1,0 +1,11 @@
+{
+  "n_cells": 186519,
+  "predicted_composition": {
+    "CD8_Tcells": 0.563,
+    "Myeloid": 0.234,
+    "CD4_Tcells": 0.2,
+    "Nkcells": 0.003,
+    "B_lymphocytes": 0.0,
+    "MAIT": 0.0
+  }
+}
