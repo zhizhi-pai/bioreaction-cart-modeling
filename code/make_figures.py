@@ -64,6 +64,8 @@ with open(os.path.join(RES, "accessibility.json"), encoding="utf-8") as f:
     ACC = json.load(f)
 with open(os.path.join(RES, "baseline_metrics.json"), encoding="utf-8") as f:
     BM = json.load(f)
+with open(os.path.join(RES, "scvi_results.json"), encoding="utf-8") as f:
+    SV = json.load(f)
 dca = pd.read_csv(os.path.join(RES, "phase3_dca.csv"))
 pimp = pd.read_csv(os.path.join(RES, "phase3_feature_importance.csv"))
 ode_grid = pd.read_csv(os.path.join(RES, "ode_optimization_grid.csv"))
@@ -83,7 +85,9 @@ def panel_auroc(ax):
               ("scVI+XGB", C["rose"]), ("scVI+LR", C["rose_x"])]
     data = [
         {"细胞比例+XGB": BM["models"]["XGBoost"]["roc_auc"]["mean"],
-         "细胞比例+LR": BM["models"]["LogisticRegression"]["roc_auc"]["mean"]},
+         "细胞比例+LR": BM["models"]["LogisticRegression"]["roc_auc"]["mean"],
+         "scVI+XGB": SV["models"]["scVI_XGBoost"]["auc"]["mean"],
+         "scVI+LR": SV["models"]["scVI_Logistic"]["auc"]["mean"]},
         {"细胞比例+XGB": NL["nested"]["celltype_xgb"]["auc"],
          "细胞比例+LR": NL["nested"]["celltype_logit"]["auc"],
          "scVI+XGB": NL["nested"]["scvi_xgb"]["auc"],
@@ -137,7 +141,7 @@ def panel_importance(ax):
 def panel_ode(ax):
     sys.path.insert(0, r"E:/problem/code")
     from mechanistic_ode import simulate
-    sol = simulate([2e5, 5e5, 2e4, 20.0, 4.0, 0.2, 0.0, 50.0], days=14)
+    sol = simulate([2e4, 5e4, 2e3, 25.0, 6.0, 0.2, 0.0, 50.0], days=14)
     t = sol.t / 24.0
     N, E, X, G, Q, O, L, I = sol.y
     ax.plot(t, N, color=C["steel"], lw=2, label="记忆 T (N)")
@@ -152,7 +156,7 @@ def panel_ode(ax):
 def panel_ode_meta(ax):
     sys.path.insert(0, r"E:/problem/code")
     from mechanistic_ode import simulate
-    sol = simulate([2e5, 5e5, 2e4, 20.0, 4.0, 0.2, 0.0, 50.0], days=14)
+    sol = simulate([2e4, 5e4, 2e3, 25.0, 6.0, 0.2, 0.0, 50.0], days=14)
     t = sol.t / 24.0
     N, E, X, G, Q, O, L, I = sol.y
     ax.plot(t, G, color=C["sage"], lw=2, label="葡萄糖 G")
@@ -165,7 +169,7 @@ def panel_ode_meta(ax):
 def panel_ode_exh(ax):
     sys.path.insert(0, r"E:/problem/code")
     from mechanistic_ode import simulate, PARAMS
-    sol = simulate([2e5, 5e5, 2e4, 20.0, 4.0, 0.2, 0.0, 50.0], days=14)
+    sol = simulate([2e4, 5e4, 2e3, 25.0, 6.0, 0.2, 0.0, 50.0], days=14)
     t = sol.t / 24.0
     N, E, X, G, Q, O, L, I = sol.y
     pH = PARAMS["pH0"][0] - L / PARAMS["kappa"][0]
