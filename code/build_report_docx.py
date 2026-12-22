@@ -236,6 +236,43 @@ def add_table(cap_text, headers, rows, col_widths=None):
     doc.add_paragraph().paragraph_format.space_after = Pt(2)
     return t
 
+def add_symbol_table(cap_text, symbols, col_widths=None):
+    """符号表：第一列用 Word 原生公式(OMML)渲染符号。symbols=[(OMML片段列表, 含义), ...]"""
+    caption(cap_text)
+    t = doc.add_table(rows=1 + len(symbols), cols=2)
+    t.alignment = WD_TABLE_ALIGNMENT.CENTER
+    t.autofit = False
+    for j, h in enumerate(["符号", "含义"]):
+        cell = t.cell(0, j); cell.text = ""
+        p = cell.paragraphs[0]; p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p.paragraph_format.line_spacing = 1.2
+        _run(p, h, east_asia="黑体", size=10.5, bold=True)
+    for i, (syms, meaning) in enumerate(symbols, start=1):
+        c0, c1 = t.cell(i, 0), t.cell(i, 1)
+        p0 = c0.paragraphs[0]; p0.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p0.paragraph_format.line_spacing = 1.2
+        for k, s in enumerate(syms):
+            p0._p.append(parse_xml(_omath(s)))
+            if k < len(syms) - 1:
+                _run(p0, ", ")
+        c1.text = ""
+        p1 = c1.paragraphs[0]; p1.alignment = WD_ALIGN_PARAGRAPH.LEFT
+        p1.paragraph_format.line_spacing = 1.2
+        _run(p1, meaning, east_asia="宋体", size=10.5)
+    for c in t.rows[0].cells:
+        _cell_borders(c, top=12, bottom=4)
+    for c in t.rows[-1].cells:
+        _cell_borders(c, bottom=12)
+    for row in t.rows:
+        for c in row.cells:
+            c.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
+    if col_widths:
+        for j, w in enumerate(col_widths):
+            for i in range(len(symbols) + 1):
+                t.cell(i, j).width = Cm(w)
+    doc.add_paragraph().paragraph_format.space_after = Pt(2)
+    return t
+
 # ==================== 页眉页脚 ====================
 hdr = sec.header
 hp = hdr.paragraphs[0]
@@ -622,20 +659,19 @@ add_table("表6　关键结果汇总",
 
 # ==================== 附录 C 主要符号表 ====================
 heading("C　主要符号表", 1)
-add_table("表7　主要符号",
-          ["符号", "含义"],
-          [["z_n, l_n", "细胞潜变量、log 文库大小"],
-           ["μ_φ, σ_φ", "变分后验 q_φ(z|x) 的均值/方差"],
-           ["μ_N, μ_E", "记忆/效应 T 细胞增殖率"],
-           ["k_diff, k_exh, d_X", "分化率、耗竭率、耗竭凋亡率"],
-           ["K_G, K_Q, K_O, K_I", "葡萄糖/谷氨酰胺/溶解氧/IL-2 半饱和常数"],
-           ["q_G, q_Q, q_O, q_L, q_I", "葡萄糖/谷氨酰胺/氧消耗、乳酸产生、IL-2 消耗系数"],
-           ["N, E, X, G, Q, O, L, I", "记忆/效应/耗竭 T、葡萄糖、谷氨酰胺、溶解氧、乳酸、IL-2"],
-           ["kLa, C_sat, pH0, κ", "体积传质系数、氧饱和浓度、初始 pH、缓冲能力"],
-           ["P_pos, s, sp", "先验响应率、灵敏度、特异度"],
-           ["c_FN, c_FP", "漏放行、误放行代价"],
-           ["τ*", "最优放行阈值"]],
-          [5, 11])
+add_symbol_table("表7　主要符号", [
+    ([SUB(T('z'), T('n')), SUB(T('l'), T('n'))], "细胞潜变量、log 文库大小"),
+    ([SUB(T('μ'), T('φ')), SUB(T('σ'), T('φ'))], "变分后验的均值/方差"),
+    ([SUB(T('μ'), T('N')), SUB(T('μ'), T('E'))], "记忆/效应 T 细胞增殖率"),
+    ([SUB(T('k'), U('diff')), SUB(T('k'), U('exh')), SUB(T('d'), T('X'))], "分化率、耗竭率、耗竭凋亡率"),
+    ([SUB(T('K'), T('G')), SUB(T('K'), T('Q')), SUB(T('K'), T('O')), SUB(T('K'), T('I'))], "葡萄糖/谷氨酰胺/溶解氧/IL-2 半饱和常数"),
+    ([SUB(T('q'), T('G')), SUB(T('q'), T('Q')), SUB(T('q'), T('O')), SUB(T('q'), T('L')), SUB(T('q'), T('I'))], "葡萄糖/谷氨酰胺/氧消耗、乳酸产生、IL-2 消耗系数"),
+    ([T('N'), T('E'), T('X'), T('G'), T('Q'), T('O'), T('L'), T('I')], "记忆/效应/耗竭 T、葡萄糖、谷氨酰胺、溶解氧、乳酸、IL-2"),
+    ([U('kLa'), SUB(T('C'), U('sat')), SUB(U('pH'), T('0')), T('κ')], "体积传质系数、氧饱和浓度、初始 pH、缓冲能力"),
+    ([SUB(T('P'), U('pos')), T('s'), U('sp')], "先验响应率、灵敏度、特异度"),
+    ([SUB(T('c'), U('FN')), SUB(T('c'), U('FP'))], "漏放行、误放行代价"),
+    ([SUP(T('τ'), T('*'))], "最优放行阈值"),
+], [6, 10])
 
 doc.add_page_break()
 
