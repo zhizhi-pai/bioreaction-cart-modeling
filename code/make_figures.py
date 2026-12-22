@@ -232,8 +232,9 @@ def panel_vae_corr(ax):
         fx, fy = pos.get(g, (1.10, 1.15))
         ax.text(r * fx, s * fy, g, fontsize=7.5, ha="left", va="bottom", color=INK)
     ax.set_xlabel("真实平均表达"); ax.set_ylabel("合成平均表达")
-    ax.text(0.5, 0.16, f"全基因平均表达相关系数 r={VC['gene_mean_corr']:.3f}",
-            transform=ax.transAxes, fontsize=9, ha="center", color=INK)
+    ax.text(0.5, 0.52, f"全基因平均表达相关系数 r={VC['gene_mean_corr']:.3f}",
+            transform=ax.transAxes, fontsize=9, ha="center", color=INK,
+            bbox=dict(boxstyle="round,pad=0.3", facecolor="white", edgecolor="none"))
 
 
 def panel_dca(ax):
