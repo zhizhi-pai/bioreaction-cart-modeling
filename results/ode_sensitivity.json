@@ -1,0 +1,156 @@
+{
+  "base": {
+    "yield_T": 710208.6127485819,
+    "exh_frac": 0.014388755359374535,
+    "lactate": 19.999999999999996,
+    "glutamine": 6.367979184799758e-62,
+    "DO": 5.63229072800678e-07,
+    "pH": 6.5
+  },
+  "params": [
+    {
+      "param": "q_L",
+      "Δ_yield_T_pct": 0.0,
+      "Δ_exh_frac_pct": 0.0,
+      "Δ_lactate_pct": 140.0,
+      "Δ_pH_pct": 17.23,
+      "importance": 157.23
+    },
+    {
+      "param": "q_G",
+      "Δ_yield_T_pct": 0.0,
+      "Δ_exh_frac_pct": 0.0,
+      "Δ_lactate_pct": 116.67,
+      "Δ_pH_pct": 14.36,
+      "importance": 131.03
+    },
+    {
+      "param": "d_X",
+      "Δ_yield_T_pct": 1.49,
+      "Δ_exh_frac_pct": 102.3,
+      "Δ_lactate_pct": 0.0,
+      "Δ_pH_pct": 0.0,
+      "importance": 103.79
+    },
+    {
+      "param": "kappa",
+      "Δ_yield_T_pct": 0.0,
+      "Δ_exh_frac_pct": 0.0,
+      "Δ_lactate_pct": 0.0,
+      "Δ_pH_pct": 20.51,
+      "importance": 20.51
+    },
+    {
+      "param": "pH0",
+      "Δ_yield_T_pct": 0.0,
+      "Δ_exh_frac_pct": 0.0,
+      "Δ_lactate_pct": 0.0,
+      "Δ_pH_pct": 3.08,
+      "importance": 3.08
+    },
+    {
+      "param": "q_I",
+      "Δ_yield_T_pct": 0.0,
+      "Δ_exh_frac_pct": 0.08,
+      "Δ_lactate_pct": 0.0,
+      "Δ_pH_pct": 0.0,
+      "importance": 0.08
+    },
+    {
+      "param": "k_exh",
+      "Δ_yield_T_pct": 0.0,
+      "Δ_exh_frac_pct": 0.07,
+      "Δ_lactate_pct": 0.0,
+      "Δ_pH_pct": 0.0,
+      "importance": 0.07
+    },
+    {
+      "param": "K_G",
+      "Δ_yield_T_pct": 0.0,
+      "Δ_exh_frac_pct": 0.0,
+      "Δ_lactate_pct": 0.0,
+      "Δ_pH_pct": 0.0,
+      "importance": 0.0
+    },
+    {
+      "param": "K_Q",
+      "Δ_yield_T_pct": 0.0,
+      "Δ_exh_frac_pct": 0.0,
+      "Δ_lactate_pct": 0.0,
+      "Δ_pH_pct": 0.0,
+      "importance": 0.0
+    },
+    {
+      "param": "K_O",
+      "Δ_yield_T_pct": 0.0,
+      "Δ_exh_frac_pct": 0.0,
+      "Δ_lactate_pct": 0.0,
+      "Δ_pH_pct": 0.0,
+      "importance": 0.0
+    },
+    {
+      "param": "K_I",
+      "Δ_yield_T_pct": 0.0,
+      "Δ_exh_frac_pct": 0.0,
+      "Δ_lactate_pct": 0.0,
+      "Δ_pH_pct": 0.0,
+      "importance": 0.0
+    },
+    {
+      "param": "mu_E",
+      "Δ_yield_T_pct": 0.0,
+      "Δ_exh_frac_pct": 0.0,
+      "Δ_lactate_pct": 0.0,
+      "Δ_pH_pct": 0.0,
+      "importance": 0.0
+    },
+    {
+      "param": "q_Q",
+      "Δ_yield_T_pct": 0.0,
+      "Δ_exh_frac_pct": 0.0,
+      "Δ_lactate_pct": 0.0,
+      "Δ_pH_pct": 0.0,
+      "importance": 0.0
+    },
+    {
+      "param": "q_O",
+      "Δ_yield_T_pct": 0.0,
+      "Δ_exh_frac_pct": 0.0,
+      "Δ_lactate_pct": 0.0,
+      "Δ_pH_pct": 0.0,
+      "importance": 0.0
+    },
+    {
+      "param": "k_diff",
+      "Δ_yield_T_pct": 0.0,
+      "Δ_exh_frac_pct": 0.0,
+      "Δ_lactate_pct": 0.0,
+      "Δ_pH_pct": 0.0,
+      "importance": 0.0
+    },
+    {
+      "param": "kLa",
+      "Δ_yield_T_pct": 0.0,
+      "Δ_exh_frac_pct": 0.0,
+      "Δ_lactate_pct": 0.0,
+      "Δ_pH_pct": 0.0,
+      "importance": 0.0
+    },
+    {
+      "param": "C_sat",
+      "Δ_yield_T_pct": 0.0,
+      "Δ_exh_frac_pct": 0.0,
+      "Δ_lactate_pct": 0.0,
+      "Δ_pH_pct": 0.0,
+      "importance": 0.0
+    },
+    {
+      "param": "mu_N",
+      "Δ_yield_T_pct": 0.0,
+      "Δ_exh_frac_pct": 0.0,
+      "Δ_lactate_pct": 0.0,
+      "Δ_pH_pct": 0.0,
+      "importance": 0.0
+    }
+  ]
+}

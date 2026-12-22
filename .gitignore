@@ -17,3 +17,9 @@ skill/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+
+# ==== Office 临时/锁文件 ====
+~$*.docx
+~$*.doc
+~$*.xlsx
+~$*.pptx
