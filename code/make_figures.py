@@ -182,7 +182,7 @@ def panel_ode_exh(ax):
     # 合并图例（黑字，区分两条曲线）
     h1, l1 = ax.get_legend_handles_labels()
     h2, l2 = ax2.get_legend_handles_labels()
-    ax.legend(h1 + h2, l1 + l2, frameon=False, fontsize=7.5, loc="center left")
+    ax.legend(h1 + h2, l1 + l2, frameon=False, fontsize=7.5, loc="lower right")
 
 
 def panel_pareto(ax):
