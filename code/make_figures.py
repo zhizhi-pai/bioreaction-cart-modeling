@@ -145,7 +145,7 @@ def panel_ode(ax):
     ax.plot(t, X, color=C["rose_d"], lw=2, label="耗竭 T (X)")
     ax.set_yscale("log")
     ax.set_xlabel("培养时间（天）"); ax.set_ylabel("细胞数（对数）")
-    ax.legend(frameon=False, fontsize=7.5, loc="lower right")
+    ax.legend(frameon=False, fontsize=7.5, loc="lower right", bbox_to_anchor=(1.0, 0.18))
     ax.set_ylim(1e4, 2e6)
 
 
@@ -159,7 +159,7 @@ def panel_ode_meta(ax):
     ax.plot(t, Q, color=C["blue"], lw=2, label="谷氨酰胺 Q")
     ax.plot(t, L, color=C["rose_x"], lw=2, label="乳酸 L")
     ax.set_xlabel("培养时间（天）"); ax.set_ylabel("浓度（mM）")
-    ax.legend(frameon=False, fontsize=7.5, loc="lower right")
+    ax.legend(frameon=False, fontsize=7.5, loc="lower right", bbox_to_anchor=(1.0, 0.18))
 
 
 def panel_ode_exh(ax):
@@ -182,7 +182,7 @@ def panel_ode_exh(ax):
     # 合并图例（黑字，区分两条曲线）
     h1, l1 = ax.get_legend_handles_labels()
     h2, l2 = ax2.get_legend_handles_labels()
-    ax.legend(h1 + h2, l1 + l2, frameon=False, fontsize=7.5, loc="lower right")
+    ax.legend(h1 + h2, l1 + l2, frameon=False, fontsize=7.5, loc="lower right", bbox_to_anchor=(1.0, 0.18))
 
 
 def panel_pareto(ax):
@@ -195,7 +195,7 @@ def panel_pareto(ax):
     ax.set_xlabel("终产量（百万 T 细胞）"); ax.set_ylabel("耗竭比例（%）")
     cb = ax.figure.colorbar(sc, ax=ax, pad=0.01)
     cb.set_label("收获时间（天）")
-    ax.legend(frameon=False, fontsize=7.5, loc="lower right")
+    ax.legend(frameon=False, fontsize=7.5, loc="lower right", bbox_to_anchor=(1.0, 0.18))
 
 
 def panel_vae_marker(ax):
@@ -232,7 +232,7 @@ def panel_vae_corr(ax):
         fx, fy = pos.get(g, (1.10, 1.15))
         ax.text(r * fx, s * fy, g, fontsize=7.5, ha="left", va="bottom", color=INK)
     ax.set_xlabel("真实平均表达"); ax.set_ylabel("合成平均表达")
-    ax.text(0.5, 0.08, f"全基因平均表达相关系数 r={VC['gene_mean_corr']:.3f}",
+    ax.text(0.5, 0.16, f"全基因平均表达相关系数 r={VC['gene_mean_corr']:.3f}",
             transform=ax.transAxes, fontsize=9, ha="center", color=INK)
 
 
