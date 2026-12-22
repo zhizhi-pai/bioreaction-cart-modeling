@@ -24,6 +24,8 @@ pip install -i https://pypi.tuna.tsinghua.edu.cn/simple -r requirements.txt
 
 关键版本：Python 3.9 · torch 2.8.0+cu126 · scvi-tools 1.1.6 · scanpy 1.10.3 · xgboost 4.6 · mapie 1.4.1（GPU：RTX 4050 6GB）。
 
+**随机种子**：全部 CV 划分与模型训练固定 `random_state = 42`（见 provenance.xlsx「参数溯源」表）。
+
 ## 一键复现（按顺序）
 
 ```bash
@@ -55,6 +57,14 @@ python -I make_figures.py
 python -I mechanistic_ode.py
 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python -I virtual_cohort.py
 python -I accessibility.py
+
+# 8) 补充：最少采样方案 / 虚拟患者队列 / ODE 参数敏感性
+python -I minimal_sampling.py
+python -I virtual_patients.py
+python -I ode_sensitivity.py
+
+# 9) 生成 Word 报告（可选）
+python -I build_report_docx.py
 ```
 
 预计运行时间：步骤 1-2 ~10 分钟；步骤 3 ~1.3 小时（19 次 scVI 训练）；步骤 4 ~10 分钟；步骤 5-6 ~5 分钟。
@@ -77,4 +87,4 @@ python -I accessibility.py
 
 - 样本量小（52 患者），单次 AUC 波动大（scVI GPU 非确定）。
 - GSE197268 无 GEO 响应标签，外部验证止步于"表征迁移"（响应标签在 Haradhvala et al. Nature Med 2022 补充表）。
-- 未做多尺度机理模型（ODE/agent-based），可作为后续补充。
+- 机理 ODE 参数为示意性区间值（未经实验标定），动力学结论为定性方向。

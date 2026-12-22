@@ -212,12 +212,14 @@ def panel_vae_corr(ax):
     real = np.array([mk[g]["real"] for g in genes])
     synth = np.array([mk[g]["synth"] for g in genes])
     ax.scatter(real, synth, s=60, color=C["navy"], zorder=3, edgecolor="white", linewidth=0.6)
-    lo, hi = 0, max(real.max(), synth.max()) * 1.15
+    lo, hi = 0.1, max(real.max(), synth.max()) * 1.4
     ax.plot([lo, hi], [lo, hi], color=C["gray"], ls="--", lw=1, zorder=2)
+    ax.set_xscale("log"); ax.set_yscale("log")   # 对数坐标，避免低表达基因标签重叠
+    ax.set_xlim(lo, hi); ax.set_ylim(lo, hi)
     for g, r, s in zip(genes, real, synth):
         ax.text(r, s, g, fontsize=7.5, ha="left", va="bottom", color=INK)
     ax.set_xlabel("真实平均表达"); ax.set_ylabel("合成平均表达")
-    ax.text(0.5, 0.08, f"全基因相关系数 r={VC['gene_mean_corr']:.3f}",
+    ax.text(0.5, 0.08, f"全基因平均表达相关系数 r={VC['gene_mean_corr']:.3f}",
             transform=ax.transAxes, fontsize=9, ha="center", color=INK)
 
 
