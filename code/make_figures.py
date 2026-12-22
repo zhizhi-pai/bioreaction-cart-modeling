@@ -170,14 +170,19 @@ def panel_ode_exh(ax):
     N, E, X, G, Q, O, L, I = sol.y
     pH = PARAMS["pH0"][0] - L / PARAMS["kappa"][0]
     ax.plot(t, O * 1000, color=C["steel"], lw=2, label="溶解氧 DO (μM)")
-    ax.set_xlabel("培养时间（天）"); ax.set_ylabel("溶解氧（μM）", color=C["steel"])
-    ax.tick_params(axis="y", labelcolor=C["steel"])
+    ax.set_xlabel("培养时间（天）"); ax.set_ylabel("溶解氧（μM）")
+    ax.tick_params(axis="y", labelcolor=INK)
+    ax.set_ylim(0, 220)
     ax2 = ax.twinx()
     ax2.plot(t, pH, color=C["rose_x"], lw=2, label="pH")
-    ax2.set_ylabel("pH", color=C["rose_x"])
-    ax2.tick_params(axis="y", labelcolor=C["rose_x"])
+    ax2.set_ylabel("pH")
+    ax2.tick_params(axis="y", labelcolor=INK)
     ax2.spines["right"].set_visible(True)
     ax2.set_ylim(5.5, 7.5)
+    # 合并图例（黑字，区分两条曲线）
+    h1, l1 = ax.get_legend_handles_labels()
+    h2, l2 = ax2.get_legend_handles_labels()
+    ax.legend(h1 + h2, l1 + l2, frameon=False, fontsize=7.5, loc="center left")
 
 
 def panel_pareto(ax):
@@ -216,8 +221,12 @@ def panel_vae_corr(ax):
     ax.plot([lo, hi], [lo, hi], color=C["gray"], ls="--", lw=1, zorder=2)
     ax.set_xscale("log"); ax.set_yscale("log")   # 对数坐标，避免低表达基因标签重叠
     ax.set_xlim(lo, hi); ax.set_ylim(lo, hi)
+    # 手动标签偏移（对数坐标下乘因子），避免基因名重叠
+    pos = {"CD8A": (1.25, 1.35), "CD4": (1.12, 1.15), "MS4A1": (1.30, 0.82),
+           "FCGR3A": (1.08, 1.12), "GZMB": (1.12, 1.18), "NKG7": (1.03, 1.02)}
     for g, r, s in zip(genes, real, synth):
-        ax.text(r, s, g, fontsize=7.5, ha="left", va="bottom", color=INK)
+        fx, fy = pos.get(g, (1.12, 1.15))
+        ax.text(r * fx, s * fy, g, fontsize=7.5, ha="left", va="bottom", color=INK)
     ax.set_xlabel("真实平均表达"); ax.set_ylabel("合成平均表达")
     ax.text(0.5, 0.08, f"全基因平均表达相关系数 r={VC['gene_mean_corr']:.3f}",
             transform=ax.transAxes, fontsize=9, ha="center", color=INK)
