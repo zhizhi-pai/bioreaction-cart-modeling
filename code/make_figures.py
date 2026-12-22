@@ -145,7 +145,7 @@ def panel_ode(ax):
     ax.plot(t, X, color=C["rose_d"], lw=2, label="耗竭 T (X)")
     ax.set_yscale("log")
     ax.set_xlabel("培养时间（天）"); ax.set_ylabel("细胞数（对数）")
-    ax.legend(frameon=False, fontsize=7.5, loc="upper left")
+    ax.legend(frameon=False, fontsize=7.5, loc="lower right")
     ax.set_ylim(1e4, 2e6)
 
 
@@ -159,7 +159,7 @@ def panel_ode_meta(ax):
     ax.plot(t, Q, color=C["blue"], lw=2, label="谷氨酰胺 Q")
     ax.plot(t, L, color=C["rose_x"], lw=2, label="乳酸 L")
     ax.set_xlabel("培养时间（天）"); ax.set_ylabel("浓度（mM）")
-    ax.legend(frameon=False, fontsize=7.5, loc="upper right")
+    ax.legend(frameon=False, fontsize=7.5, loc="lower right")
 
 
 def panel_ode_exh(ax):
@@ -218,14 +218,18 @@ def panel_vae_corr(ax):
     synth = np.array([mk[g]["synth"] for g in genes])
     ax.scatter(real, synth, s=60, color=C["navy"], zorder=3, edgecolor="white", linewidth=0.6)
     lo, hi = 0.1, max(real.max(), synth.max()) * 1.4
-    ax.plot([lo, hi], [lo, hi], color=C["gray"], ls="--", lw=1, zorder=2)
-    ax.set_xscale("log"); ax.set_yscale("log")   # 对数坐标，避免低表达基因标签重叠
+    ax.set_xscale("log"); ax.set_yscale("log")
     ax.set_xlim(lo, hi); ax.set_ylim(lo, hi)
-    # 手动标签偏移（对数坐标下乘因子），避免基因名重叠
-    pos = {"CD8A": (1.25, 1.35), "CD4": (1.12, 1.15), "MS4A1": (1.30, 0.82),
-           "FCGR3A": (1.08, 1.12), "GZMB": (1.12, 1.18), "NKG7": (1.03, 1.02)}
+    # 对数空间线性拟合线（非 y=x 角平分线）
+    coef = np.polyfit(np.log(real), np.log(synth), 1)
+    x_fit = np.linspace(lo, hi, 50)
+    y_fit = np.exp(np.polyval(coef, np.log(x_fit)))
+    ax.plot(x_fit, y_fit, color=C["gray"], ls="--", lw=1, zorder=2)
+    # 标签位置（对数坐标下乘因子，充分分离避免重叠）
+    pos = {"CD8A": (1.15, 1.35), "CD4": (1.10, 1.25), "MS4A1": (0.75, 0.80),
+           "FCGR3A": (1.08, 1.15), "GZMB": (1.10, 1.30), "NKG7": (1.02, 1.02)}
     for g, r, s in zip(genes, real, synth):
-        fx, fy = pos.get(g, (1.12, 1.15))
+        fx, fy = pos.get(g, (1.10, 1.15))
         ax.text(r * fx, s * fy, g, fontsize=7.5, ha="left", va="bottom", color=INK)
     ax.set_xlabel("真实平均表达"); ax.set_ylabel("合成平均表达")
     ax.text(0.5, 0.08, f"全基因平均表达相关系数 r={VC['gene_mean_corr']:.3f}",
