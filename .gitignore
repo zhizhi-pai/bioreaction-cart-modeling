@@ -1,5 +1,7 @@
-# ==== 原始数据（过大，不传） ====
-data/
+# ==== 原始数据（过大，不传，但保留说明文件） ====
+data/*
+!data/README.md
+!data/download_urls.txt
 
 # ==== 大型中间文件 ====
 *.h5ad

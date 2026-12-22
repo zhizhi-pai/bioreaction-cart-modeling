@@ -1,0 +1,23 @@
+# 公开数据下载地址清单（溯源）
+
+## 主数据集 GSE267097
+- GEO: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE267097
+- 内容：57 例 DLBCL 患者 CD19 CAR-T 单细胞（预处理外周血 + 输注产品），带 response_3m 结局标签
+- 许可：公开访问（GEO 开放数据，限研究用途）
+- 处理：样本级 suppl 已下载 CellRanger 矩阵（matrix.mtx.gz + barcodes.tsv.gz + features.tsv.gz）
+
+## 外部验证 GSE197268
+- GEO: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE197268
+- 内容：32 例 CD19 CAR-T 响应动态单细胞（PBMC + 输注产品）
+- 许可：公开访问
+- 处理：RAW.tar（原始 FASTQ），需 CellRanger 比对定量（本文仅做表征迁移，用已处理矩阵）
+
+## 备选 GSE151511
+- GEO: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE151511
+- 内容：24 个 CAR-T 输注产品单细胞
+- 许可：公开访问
+- 处理：RAW（原始 FASTQ），未使用
+
+## 许可与伦理说明
+- 所有数据均来自 NCBI GEO 公开库，为公开访问数据，仅用于学术研究。
+- 患者级分析未涉及可识别个人信息；本文仅使用已去标识的公开计数矩阵。
