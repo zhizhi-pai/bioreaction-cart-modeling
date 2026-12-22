@@ -61,6 +61,8 @@ def para(text="", size=12, bold=False, east="宋体", align=None, indent=True,
         p.paragraph_format.first_line_indent = Pt(24)   # 首行缩进 2 字符
     if align is not None:
         p.alignment = align
+    elif indent:
+        p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY   # 正文两端对齐
     if text:
         _run(p, text, east_asia=east, size=size, bold=bold)
     return p
@@ -100,6 +102,13 @@ def SUP(base, sup):
 
 def FRAC(num, den):
     return f'<m:f><m:num>{num}</m:num><m:den>{den}</m:den></m:f>'
+
+def MCASES(rows):
+    """大括号方程组（cases）：rows = 每行方程的 OMML。"""
+    mcs = '<m:mPr><m:mcs><m:mc><m:mcPr><m:count m:val="1"/><m:mcJc m:val="left"/></m:mcPr></m:mc></m:mcs></m:mPr>'
+    mr = ''.join('<m:mr><m:e>%s</m:e></m:mr>' % r for r in rows)
+    return ('<m:d><m:dPr><m:begChr m:val="{"/><m:endChr m:val=""/><m:grow m:val="1"/></m:dPr>'
+            '<m:e><m:m>' + mcs + mr + '</m:m></m:e></m:d>')
 
 def _omath(inner):
     return f'<m:oMath xmlns:m="{M_NS}">{inner}</m:oMath>'
@@ -146,6 +155,7 @@ def para_mixed(parts, size=12, bold=False, indent=True, space_after=0, space_bef
     p.paragraph_format.space_before = Pt(space_before)
     if indent:
         p.paragraph_format.first_line_indent = Pt(24)
+        p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY   # 正文两端对齐
     for part in parts:
         if isinstance(part, str) and not part.startswith('<m:'):
             _run(p, part, east_asia=east, size=size, bold=bold)
@@ -250,13 +260,21 @@ para("基于单细胞转录组 scVI 深度表征与无泄漏验证的 CAR-T 质�
 para("scVI · 单细胞 RNA-seq · 无泄漏交叉验证 · 留库验证 · 保形预测 · 机理 ODE · 放行决策",
      align=WD_ALIGN_PARAGRAPH.CENTER, indent=False, size=10.5, space_after=60)
 
-for label, val in [("姓　　名", "XXX"), ("学　　号", "XXX"), ("专业班级", "XXX"),
-                   ("指导教师", "XXX"), ("课　　程", "生物反应工程"), ("日　　期", "2026年12月")]:
-    p = doc.add_paragraph()
-    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p.paragraph_format.line_spacing = 1.6
-    _run(p, label, east_asia="黑体", size=12)
-    _run(p, "　" + val, east_asia="宋体", size=12)
+# 姓名等信息：无边框两列表格，标签右对齐、值左对齐（冒号对齐）
+info_tbl = doc.add_table(rows=6, cols=2)
+info_tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
+info_tbl.autofit = False
+info = [("姓　名", "XXX"), ("学　号", "XXX"), ("专业班级", "XXX"),
+        ("指导教师", "XXX"), ("课　程", "生物反应工程"), ("日　期", "2026年12月")]
+for i, (label, val) in enumerate(info):
+    c0, c1 = info_tbl.cell(i, 0), info_tbl.cell(i, 1)
+    c0.width = Cm(4.5); c1.width = Cm(6.0)
+    p0 = c0.paragraphs[0]; p0.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+    p0.paragraph_format.line_spacing = 1.6
+    _run(p0, label + "：", east_asia="黑体", size=12)
+    p1 = c1.paragraphs[0]; p1.alignment = WD_ALIGN_PARAGRAPH.LEFT
+    p1.paragraph_format.line_spacing = 1.6
+    _run(p1, val, east_asia="宋体", size=12)
 
 doc.add_page_break()
 
@@ -366,7 +384,8 @@ heading("2.7　多尺度机理模型（ODE）", 2)
 para_mixed(["以群体 ODE 描述 T 细胞亚群（记忆 ", T('N'), "、效应 ", T('E'), "、耗竭 ", T('X'),
             "）与反应器物类（葡萄糖 ", T('G'), "、谷氨酰胺 ", T('Q'), "、溶解氧 ", T('O'),
             "、乳酸 ", T('L'), "、IL-2 ", T('I'),
-            "）的动力学，pH 由乳酸经缓冲导出（pH = pH0 − L/κ），将单细胞数据给出的初始细胞组成作为多尺度耦合的输入："])
+            "）的动力学，pH 由乳酸经缓冲导出（", U('pH'), T('='), SUB(U('pH'), T('0')), T('−'), T('L'), T('/'), T('κ'),
+            "），将单细胞数据给出的初始细胞组成作为多尺度耦合的输入："])
 equation(FRAC(U('d') + T('N'), U('d') + T('t')) + T('=') + SUB(T('μ'), T('N')) + T('N')
          + SUB(T('f'), T('G')) + T('−') + SUB(T('k'), U('diff')) + T('N') + SUB(T('f'), T('I')), "(4)")
 equation(FRAC(U('d') + T('E'), U('d') + T('t')) + T('=') + SUB(T('μ'), T('E')) + T('E')
@@ -374,18 +393,23 @@ equation(FRAC(U('d') + T('E'), U('d') + T('t')) + T('=') + SUB(T('μ'), T('E')) 
          + T('−') + SUB(T('k'), U('exh')) + T('E') + SUB(T('f'), T('I')), "(5)")
 equation(FRAC(U('d') + T('X'), U('d') + T('t')) + T('=') + SUB(T('k'), U('exh')) + T('E')
          + SUB(T('f'), T('I')) + T('−') + SUB(T('d'), T('X')) + T('X'), "(6)")
-equation(FRAC(U('d') + T('G'), U('d') + T('t')) + T('=') + T('−') + SUB(T('q'), T('G')) + T('T') + SUB(T('f'), T('G')) + T(',')
-         + FRAC(U('d') + T('Q'), U('d') + T('t')) + T('=') + T('−') + SUB(T('q'), T('Q')) + T('T') + SUB(T('f'), T('Q')) + T(',')
-         + FRAC(U('d') + T('O'), U('d') + T('t')) + T('=') + U('kLa') + T('(') + U('Csat') + T('−') + T('O') + T(')') + T('−') + SUB(T('q'), T('O')) + T('T') + SUB(T('f'), T('O')) + T(',')
-         + FRAC(U('d') + T('L'), U('d') + T('t')) + T('=') + SUB(T('q'), T('L')) + T('T') + SUB(T('f'), T('G')) + T(',')
-         + FRAC(U('d') + T('I'), U('d') + T('t')) + T('=') + T('−') + SUB(T('q'), T('I')) + T('T') + SUB(T('f'), T('I')), "(7)")
+equation(MCASES([
+    FRAC(U('d') + T('G'), U('d') + T('t')) + T('=') + T('−') + SUB(T('q'), T('G')) + T('T') + SUB(T('f'), T('G')),
+    FRAC(U('d') + T('Q'), U('d') + T('t')) + T('=') + T('−') + SUB(T('q'), T('Q')) + T('T') + SUB(T('f'), T('Q')),
+    FRAC(U('d') + T('O'), U('d') + T('t')) + T('=') + U('kLa') + T('(') + U('Csat') + T('−') + T('O') + T(')') + T('−') + SUB(T('q'), T('O')) + T('T') + SUB(T('f'), T('O')),
+    FRAC(U('d') + T('L'), U('d') + T('t')) + T('=') + SUB(T('q'), T('L')) + T('T') + SUB(T('f'), T('G')),
+    FRAC(U('d') + T('I'), U('d') + T('t')) + T('=') + T('−') + SUB(T('q'), T('I')) + T('T') + SUB(T('f'), T('I')),
+]), "(7)")
 para_mixed(["其中 ", _FG, T('='), T('G'), T('/'), T('('), _KG, T('+'), T('G'), T(')'), "、",
             SUB(T('f'), T('Q')), T('='), T('Q'), T('/'), T('('), SUB(T('K'), T('Q')), T('+'), T('Q'), T(')'), "、",
             SUB(T('f'), T('O')), T('='), T('O'), T('/'), T('('), SUB(T('K'), T('O')), T('+'), T('O'), T(')'), "、",
             _FI, T('='), T('I'), T('/'), T('('), _KI, T('+'), T('I'), T(')'), "、",
             T('T'), T('='), T('N'), T('+'), T('E'), T('+'), T('X'),
-            "。参数取 T 细胞扩增代谢的典型文献区间（示意性，见附录 C）。制造工艺环节映射：激活→初始 N/E/X 组成；转导→可扩增效应细胞 E0；"
-            "扩增→ODE 生长阶段；补料→G0/Q0 补加策略；收获→t_harv 优化。多目标工艺优化在收获时间 × IL-2 × 葡萄糖 × 谷氨酰胺网格上扫 Pareto 前沿。"])
+            "。参数取 T 细胞扩增代谢的典型文献区间（示意性，见附录 C）。制造工艺环节映射：激活→初始 ",
+            T('N'), T('/'), T('E'), T('/'), T('X'), " 组成；转导→可扩增效应细胞 ", SUB(T('E'), T('0')),
+            "；扩增→ODE 生长阶段；补料→", SUB(T('G'), T('0')), T('/'), SUB(T('Q'), T('0')),
+            " 补加策略；收获→", SUB(T('t'), U('harv')),
+            " 优化。多目标工艺优化在收获时间 × IL-2 × 葡萄糖 × 谷氨酰胺网格上扫 Pareto 前沿。"])
 
 heading("2.8　虚拟患者队列（VAE 生成 + 层级高斯）", 2)
 para_mixed(["利用训练好的 scVI 解码器，从先验 ", T('z'), T('∼'), U('N'), T('('), T('0'), T(','), T('I'), T(')'),
@@ -436,6 +460,9 @@ add_table("表2　无泄漏验证结果（最终采用）",
            ["scVI + 逻辑回归（仅 mean）", "0.517", "0.598"],
            ["scVI + 逻辑回归（+分位数）", "0.587", "0.667"]],
           [7, 4, 4])
+para("注：表 2 中 AUC 为留库（14 折）/嵌套（5 折）单次运行的汇总值（各折预测合并后计算，非逐折 AUC 的均值）。"
+     "因 scVI 训练耗时（约 1.3 小时/次）未做重复运行，故未报告标准差；基线重复交叉验证的 mean±std 见表 1。",
+     indent=False, size=10.5)
 
 heading("3.3　特征重要性与早期标志", 2)
 para("置换重要性（图 2）显示，最重要的早期可测特征依次为：治疗—单采间隔（正相关，间隔越长越倾向响应）、"
@@ -452,8 +479,9 @@ add_figure(os.path.join(FIG, "fig2_早期标志_特征重要性.png"),
 
 heading("3.4　跨队列泛化", 2)
 para("将 GSE267097 上训练的 scVI 表征投影到 GSE197268 后，细胞类型迁移预测组成（表 3）为 CD8 56.3%、"
-     "髓系 23.4%、CD4 20.0%、B 细胞 0.0%，与 CAR-T 输注产品以 CD8 T 细胞为主、含髓系与 CD4 的生物学预期一致，"
-     "证明表征能够跨队列泛化。")
+     "髓系 23.4%、CD4 20.0%、NK 0.3%、B 细胞 0.0%。其中 B 细胞 0% 符合生物学预期——B 细胞是 CD19 CAR-T 的清除靶点，"
+     "输注产品经富集后几乎不含 B 细胞；但该结果也需警惕跨批次效应对稀有细胞类型的低估。"
+     "整体组成（CD8 为主、含髓系与 CD4）与 CAR-T 输注产品特征一致，证明表征能够跨队列泛化。")
 add_table("表3　跨队列表征迁移预测的细胞组成（GSE197268，186519 细胞）",
           ["细胞类型", "占比"],
           [["CD8 T", "56.3%"], ["髓系", "23.4%"], ["CD4 T", "20.0%"], ["NK", "0.3%"], ["B 淋巴细胞", "0.0%"]],
@@ -477,11 +505,14 @@ add_figure(os.path.join(FIG, "fig3_机理ODE动力学.png"),
            "图4　机理 ODE 动力学：(a) T 细胞亚群、(b) 营养物质与代谢物、(c) 溶解氧与 pH。", 16.0)
 add_figure(os.path.join(FIG, "fig4_工艺优化Pareto.png"),
            "图5　工艺优化 Pareto 前沿（产量 vs 耗竭，色标=收获时间）。")
-para("参数可辨识性（单因素全局敏感性）：在文献区间内逐参数扫描，以四输出（产量/耗竭/乳酸/pH）相对变化幅度之和衡量重要度。"
-     "结果显示：乳酸产生系数 q_L、葡萄糖消耗系数 q_G 决定乳酸与 pH，耗竭凋亡率 d_X 决定耗竭比例，缓冲能力 κ 与初始 pH 决定 pH；"
-     "这 5 个参数为需重点标定的关键参数。其余 13 个参数（生长率 μ_N、μ_E，半饱和常数 K_G/K_Q/K_O/K_I，氧传质 kLa 等）"
-     "在区间内对输出几乎无影响，可近似固定为文献值。这说明机理模型的最终产量主要由营养耗尽而非生长速率限制，"
-     "模型存在一定过度参数化，关键参数可辨识、次要参数可由文献锚定。")
+para_mixed(["参数可辨识性（单因素全局敏感性）：在文献区间内逐参数扫描，以四输出（产量/耗竭/乳酸/pH）相对变化幅度之和衡量重要度。"
+            "结果显示：乳酸产生系数 ", SUB(T('q'), T('L')), "、葡萄糖消耗系数 ", SUB(T('q'), T('G')),
+            " 决定乳酸与 pH，耗竭凋亡率 ", SUB(T('d'), T('X')), " 决定耗竭比例，缓冲能力 ", T('κ'),
+            " 与初始 pH 决定 pH；这 5 个参数为需重点标定的关键参数。其余 13 个参数（生长率 ",
+            SUB(T('μ'), T('N')), "、", SUB(T('μ'), T('E')), "，半饱和常数 ",
+            SUB(T('K'), T('G')), T('/'), SUB(T('K'), T('Q')), T('/'), SUB(T('K'), T('O')), T('/'), SUB(T('K'), T('I')),
+            "，氧传质 ", U('kLa'), " 等）在区间内对输出几乎无影响，可近似固定为文献值。"
+            "这说明机理模型的最终产量主要由营养耗尽而非生长速率限制，模型存在一定过度参数化，关键参数可辨识、次要参数可由文献锚定。"])
 
 heading("3.7　VAE 虚拟队列", 2)
 para("VAE 生成（图 6）的合成细胞在标记基因上保留了真实数据的相对表达模式（NKG7、FCGR3A 高表达，"
